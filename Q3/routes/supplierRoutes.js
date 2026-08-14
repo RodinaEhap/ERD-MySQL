@@ -56,5 +56,11 @@ router.delete("/:id", (req, res) => {
     res.status(200).json({ message: "Supplier deleted successfully" });
   });
 });
-
+router.post("/schema/modify-contact", (req, res) => {
+  const sql = "ALTER TABLE Suppliers MODIFY COLUMN ContactNumber VARCHAR(15)";
+  db.query(sql, (err, result) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ message: "ContactNumber modified successfully" });
+  });
+});
 module.exports = router;

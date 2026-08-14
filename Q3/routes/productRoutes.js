@@ -64,5 +64,28 @@ router.delete("/:id", (req, res) => {
     res.status(200).json({ message: "Product deleted successfully" });
   });
 });
+// Q5: Schema Modifications
+router.post("/schema/add-category", (req, res) => {
+  const sql = "ALTER TABLE Products ADD COLUMN Category VARCHAR(100)";
+  db.query(sql, (err, result) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ message: "Category column added successfully" });
+  });
+});
 
+router.post("/schema/remove-category", (req, res) => {
+  const sql = "ALTER TABLE Products DROP COLUMN Category";
+  db.query(sql, (err, result) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ message: "Category column removed successfully" });
+  });
+});
+
+router.post("/schema/notnull-productname", (req, res) => {
+  const sql = "ALTER TABLE Products MODIFY COLUMN ProductName VARCHAR(255) NOT NULL";
+  db.query(sql, (err, result) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.status(200).json({ message: "ProductName set to NOT NULL successfully" });
+  });
+});
 module.exports = router;

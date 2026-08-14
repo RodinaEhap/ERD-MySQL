@@ -4,6 +4,8 @@ app.use(express.json());
 const supplierRoutes = require("./routes/supplierRoutes");
 const productRoutes = require("./routes/productRoutes");
 const saleRoutes = require("./routes/saleRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+app.use("/admin", adminRoutes);
 app.use("/suppliers", supplierRoutes);
 app.use("/products", productRoutes);
 app.use("/sales", saleRoutes);
